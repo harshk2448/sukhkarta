@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabheni Cha Sukhkarta - Ganeshotsav 2026</title>
+  <meta name="description" content="Official website of Gabheni Cha Sukhkarta. Celebrate Ganeshotsav 2026 with us. Join virtual aarti, check schedule, book daily aarti slots, and view our visual gallery.">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- FontAwesome Icons for Visuals -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <i class="fa-solid fa-gopuram"></i>
+        <span>Gabheni Cha Sukhkarta</span>
+      </a>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#aarti-zone" class="nav-link">Virtual Aarti</a></li>
+        <li><a href="#schedule" class="nav-link">Schedule</a></li>
+        <li><a href="#booking" class="nav-link">Book Aarti</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#aagman-details" class="nav-link">Aagman Details</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="nav-toggle" id="navToggle">
+        <i class="fa-solid fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-subtitle">Welcome to official page of</p>
+      <h1 class="hero-title">Gabheni Cha<br><span>Sukhkarta</span></h1>
+      <p class="hero-details">Celebrating 3 years of devotion, unity, and social service. Join us in Surat's grandest Ganeshotsav celebration.</p>
+      
+      <!-- Highlighted Aagman Date -->
+      <p class="hero-aagman-date">Aagman Sohala:<span class="highlight-date"><i class="fa-solid fa-calendar-day" style="margin-right: 8px;"></i>Monday, September 7, 2026</span></p>
+      
+      <!-- Live Countdown -->
+      <div class="countdown-container" id="countdown">
+        <div class="countdown-box">
+          <span class="countdown-number" id="days">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-number" id="hours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-number" id="minutes">00</span>
+          <span class="countdown-label">Mins</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-number" id="seconds">00</span>
+          <span class="countdown-label">Secs</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary">Book Puja / Aarti Slot</a>
+        <a href="#aarti-zone" class="btn btn-secondary" style="margin-left: 10px;">Virtual Darshan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Legacy Section -->
+  <section id="about">
+    <div class="section-header">
+      <h2>Mandal Legacy & Work</h2>
+      <p>Est. 2024 • Dedicated to community service, environmental responsibility, and spiritual harmony.</p>
+    </div>
+    
+    <div class="about-layout">
+      <div class="about-text">
+        <h3>Our History & Purpose</h3>
+        <p>Gabheni Cha Sukhkarta has been the heartbeat of our community for the past three years. What started as a small gathering of young devotees has evolved into one of Surat's most active cultural and social organizations.</p>
+        <p>We pride ourselves on using 100% eco-friendly clay (Shadu Mati) for our Ganesha idol, showing our deep commitment to protecting Mother Earth. Our beautiful designs and social campaigns make us unique in celebrating the festival in its truest spirit.</p>
+      </div>
+      
+      <div class="about-features">
+        <div class="about-feature-card">
+          <i class="fa-solid fa-droplet"></i>
+          <h4>Blood Donation</h4>
+          <p>Annual blood collection drives helping thousands in public hospitals.</p>
+        </div>
+        <div class="about-feature-card">
+          <i class="fa-solid fa-graduation-cap"></i>
+          <h4>Scholarships</h4>
+          <p>Providing books, stationery, and fees for underprivileged students.</p>
+        </div>
+        <div class="about-feature-card">
+          <i class="fa-solid fa-leaf"></i>
+          <h4>Eco-Friendly</h4>
+          <p>Clay idols and chemical-free colors promoting water safety.</p>
+        </div>
+        <div class="about-feature-card">
+          <i class="fa-solid fa-hand-holding-heart"></i>
+          <h4>Food Distribution</h4>
+          <p>Daily Bhandara and meals provided to thousands of devotees.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Virtual Aarti Zone -->
+  <section id="aarti-zone">
+    <div class="section-header">
+      <h2>Virtual Aarti & Darshan</h2>
+      <p>Perform live Aarti from any corner of the world. Tap the bell to ring and drag/wave the Diya plate.</p>
+    </div>
+
+    <div class="aarti-layout glass-card">
+      <div class="aarti-interactive-frame" id="aartiFrame">
+        <!-- SVG Ganesha outline acting as the glowing shrine -->
+        <svg class="aarti-ganesha-shadow" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 15 C42 15 35 25 35 35 C35 45 42 50 45 55 C48 60 48 65 45 70 C42 75 35 77 30 75 C25 73 23 68 25 63 M50 15 C58 15 65 25 65 35 C65 45 58 50 55 55 C52 60 52 65 55 70 C58 75 65 77 70 75 C75 73 77 68 75 63 M50 25 C45 35 45 45 50 55 C55 45 55 35 50 25 M32 30 C20 30 15 45 30 50 M68 30 C80 30 85 45 70 50 M45 42 Q50 45 55 42 M47 34 Q50 31 53 34" fill="none" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
+          <path d="M47 15 L50 8 L53 15 Z" fill="#FFD700"/>
+          <circle cx="50" cy="62" r="3" fill="#FF5A09"/>
+        </svg>
+
+        <!-- Hanging Temple Bell -->
+        <div class="bell-hanger" id="templeBell">
+          <div class="bell-chain"></div>
+          <div class="bell">
+            <div class="bell-clapper"></div>
+          </div>
+        </div>
+
+        <div style="text-align: center;">
+          <p class="aarti-active-text" id="aartiInstruction">Click bell to ring, drag the plate below to wave Aarti!</p>
+        </div>
+
+        <!-- Waveable Diya Plate -->
+        <div class="aarti-plate-container">
+          <div class="aarti-plate" id="aartiPlate">
+            <div class="diya-cup">
+              <div class="diya-flame"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="aarti-info-column">
+        <h3>How to perform Aarti</h3>
+        <p style="color: var(--text-gray); margin-bottom: 1.5rem;">For devotees who cannot attend physically, our virtual darshan offers a meditative space to connect with Lord Ganesha.</p>
+        
+        <ul style="margin-bottom: 2rem; display: flex; flex-direction: column; gap: 1rem;">
+          <li><i class="fa-solid fa-circle-check" style="color: var(--gold); margin-right: 10px;"></i> <strong>Temple Bell</strong>: Click on the bell to ring and activate prayers.</li>
+          <li><i class="fa-solid fa-circle-check" style="color: var(--gold); margin-right: 10px;"></i> <strong>Aarti Thali</strong>: Hold and wave your cursor/finger over the plate to wave the Diya in front of Ganesha.</li>
+          <li><i class="fa-solid fa-circle-check" style="color: var(--gold); margin-right: 10px;"></i> <strong>Devotional Chants</strong>: Play the ambient sound using the controller below.</li>
+        </ul>
+
+        <div class="aarti-controls">
+          <button class="aarti-btn" id="btnPlaySound">
+            <i class="fa-solid fa-play"></i> Play Aarti Chant
+          </button>
+          <button class="aarti-btn" id="btnBellTrigger">
+            <i class="fa-solid fa-bell"></i> Ring Bell
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Utsav Daily Schedule -->
+  <section id="schedule">
+    <div class="section-header">
+      <h2>Utsav Schedule & Aarti Timings</h2>
+      <p>10 Days of absolute bliss, devotion, and community engagement. Plan your visit accordingly.</p>
+    </div>
+
+    <div class="schedule-grid">
+      <!-- Card 1 -->
+      <div class="schedule-card">
+        <div class="schedule-header">
+          <span class="schedule-time">08:30 AM</span>
+          <span class="font-serif" style="color: var(--gold);">Sept 7</span>
+        </div>
+        <h3 class="schedule-title">Aagman Procession</h3>
+        <div class="schedule-details">
+          <p><strong>Event:</strong> Welcoming procession from workshop to pandal.</p>
+          <p><strong>Highlights:</strong> Traditional music & grand visual welcome.</p>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="schedule-card">
+        <div class="schedule-header">
+          <span class="schedule-time">11:00 AM</span>
+          <span class="font-serif" style="color: var(--gold);">Day 1</span>
+        </div>
+        <h3 class="schedule-title">Chaturthi Sthapana</h3>
+        <div class="schedule-details">
+          <p><strong>Pooja:</strong> First Sthapana & Shodashopachara Pooja on Sept 14.</p>
+          <p><strong>Abhishek:</strong> Main morning installation Abhishek.</p>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="schedule-card">
+        <div class="schedule-header">
+          <span class="schedule-time">07:00 PM</span>
+          <span class="font-serif" style="color: var(--gold);">Daily</span>
+        </div>
+        <h3 class="schedule-title">Maha Aarti & Prasad</h3>
+        <div class="schedule-details">
+          <p><strong>Aarti:</strong> Daily Morning (7 AM) & Evening (7:30 PM) Maha Aarti.</p>
+          <p><strong>Bhandara:</strong> Free community lunch daily at 12:30 PM.</p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="schedule-card">
+        <div class="schedule-header">
+          <span class="schedule-time">09:00 AM</span>
+          <span class="font-serif" style="color: var(--gold);">Day 5</span>
+        </div>
+        <h3 class="schedule-title">Satyanarayan Pooja</h3>
+        <div class="schedule-details">
+          <p><strong>Pooja:</strong> Holy mass prayer for neighborhood wellness on Sept 18.</p>
+          <p><strong>Prasad:</strong> Special Sheera prasad distribution.</p>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="schedule-card">
+        <div class="schedule-header">
+          <span class="schedule-time">05:00 PM</span>
+          <span class="font-serif" style="color: var(--gold);">Day 8</span>
+        </div>
+        <h3 class="schedule-title">Bhajan & Kirtan Sandhya</h3>
+        <div class="schedule-details">
+          <p><strong>Date:</strong> Classical singing evening on Sept 21.</p>
+          <p><strong>Attractions:</strong> Devotional songs & children's plays.</p>
+        </div>
+      </div>
+
+      <!-- Card 6 -->
+      <div class="schedule-card">
+        <div class="schedule-header">
+          <span class="schedule-time">08:00 AM onwards</span>
+          <span class="font-serif" style="color: var(--gold);">Day 11</span>
+        </div>
+        <h3 class="schedule-title">Visarjan Sohala</h3>
+        <div class="schedule-details">
+          <p><strong>Procession:</strong> Farewell procession on Sept 24 via Tapi River.</p>
+          <p><strong>Theme:</strong> Traditional Dhol-Tasha & eco-friendly farewell.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aarti & Pooja Booking Form -->
+  <section id="booking">
+    <div class="section-header">
+      <h2>Book Aarti / Abhishek Slot</h2>
+      <p>Reserve a dedicated time slot for your family's personal puja or primary Aarti. Enter details and get a digital ticket.</p>
+    </div>
+
+    <div class="booking-layout">
+      <!-- Left side: Form -->
+      <div class="booking-form-wrapper">
+        <form id="bookingForm" onsubmit="return false;">
+          <div class="booking-form-group">
+            <label for="devoteeName">Devotee Full Name</label>
+            <input type="text" id="devoteeName" placeholder="e.g. Ramesh Kumar Sharma" required>
+          </div>
+
+          <div class="booking-form-group">
+            <label for="devoteePhone">Contact Number</label>
+            <input type="tel" id="devoteePhone" placeholder="e.g. +91 98765 43210" pattern="[0-9+ \-]{10,15}" required>
+          </div>
+
+          <div class="booking-form-group">
+            <label for="pujaType">Puja Type</label>
+            <select id="pujaType" required>
+              <option value="" disabled selected>Select Puja Type</option>
+              <option value="Daily Morning Abhishek">Morning Abhishek (with Panchamrut)</option>
+              <option value="Evening Maha Aarti">Evening Maha Aarti (Family inclusion)</option>
+              <option value="Special Modak Archana">Special Modak Archana & Pushpanjali</option>
+              <option value="Shree Suktam Path">Shree Suktam Havan/Path</option>
+            </select>
+          </div>
+
+          <div class="booking-form-group">
+            <label for="bookingDate">Preferred Date</label>
+            <select id="bookingDate" required>
+              <option value="" disabled selected>Select Ganeshotsav Day</option>
+              <option value="Day 1 - Sept 14 (Sthapana)">Day 1 - Sept 14 (Sthapana)</option>
+              <option value="Day 2 - Sept 15">Day 2 - Sept 15</option>
+              <option value="Day 3 - Sept 16">Day 3 - Sept 16</option>
+              <option value="Day 4 - Sept 17">Day 4 - Sept 17</option>
+              <option value="Day 5 - Sept 18 (Satyanarayan)">Day 5 - Sept 18 (Satyanarayan)</option>
+              <option value="Day 6 - Sept 19">Day 6 - Sept 19</option>
+              <option value="Day 7 - Sept 20">Day 7 - Sept 20</option>
+              <option value="Day 8 - Sept 21 (Bhajan Sandhya)">Day 8 - Sept 21 (Bhajan Sandhya)</option>
+              <option value="Day 9 - Sept 22">Day 9 - Sept 22</option>
+              <option value="Day 10 - Sept 23 (Visarjan Eve)">Day 10 - Sept 23 (Visarjan Eve)</option>
+            </select>
+          </div>
+
+          <div class="booking-form-group">
+            <label>Select Time Slot</label>
+            <div class="booking-slots-container">
+              <div class="slot-option">
+                <input type="radio" name="timeSlot" id="slot1" value="06:30 AM - 08:00 AM" required>
+                <label for="slot1" class="slot-label">06:30 AM - 08:00 AM</label>
+              </div>
+              <div class="slot-option">
+                <input type="radio" name="timeSlot" id="slot2" value="09:00 AM - 10:30 AM">
+                <label for="slot2" class="slot-label">09:00 AM - 10:30 AM</label>
+              </div>
+              <div class="slot-option">
+                <input type="radio" name="timeSlot" id="slot3" value="11:30 AM - 01:00 PM">
+                <label for="slot3" class="slot-label">11:30 AM - 01:00 PM</label>
+              </div>
+              <div class="slot-option">
+                <input type="radio" name="timeSlot" id="slot4" value="06:00 PM - 07:30 PM">
+                <label for="slot4" class="slot-label">06:00 PM - 07:30 PM</label>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="btnBookSlot" style="width: 100%; margin-top: 1rem;">
+            Generate Booking Ticket
+          </button>
+        </form>
+      </div>
+
+      <!-- Right side: Info and slots indicator -->
+      <div class="booking-info-box">
+        <div>
+          <div class="info-bullet">
+            <div class="info-icon"><i class="fa-solid fa-stamp"></i></div>
+            <div class="info-text">
+              <h4>Digital Pass Required</h4>
+              <p>Entry to the core inner sanctum (Gabhara) during your slot requires showing the generated digital ticket pass.</p>
+            </div>
+          </div>
+
+          <div class="info-bullet">
+            <div class="info-icon"><i class="fa-solid fa-shirt"></i></div>
+            <div class="info-text">
+              <h4>Traditional Dress Code</h4>
+              <p>Devotees sitting for abhishek are requested to wear traditional clothing (Kurta Pyjama/Dhoti for men, Saree/Salwar for women).</p>
+            </div>
+          </div>
+
+          <div class="info-bullet">
+            <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="info-text">
+              <h4>Reporting Time</h4>
+              <p>Please report to the special entrance gate at least 15 minutes before your booked time slot.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-time remaining monitor -->
+        <div class="slots-monitor">
+          <h4>
+            <span>Today's Slot Availability</span>
+            <span style="color: var(--primary-saffron); font-size: 0.85rem;"><i class="fa-solid fa-spinner fa-spin"></i> Live Tracker</span>
+          </h4>
+          <div class="slots-monitor-list">
+            <div class="monitor-item">
+              <span>06:30 AM - 08:00 AM Slot</span>
+              <span class="count" id="countSlot1">12/15 Available</span>
+            </div>
+            <div class="monitor-item">
+              <span>09:00 AM - 10:30 AM Slot</span>
+              <span class="count" id="countSlot2">5/15 Available</span>
+            </div>
+            <div class="monitor-item">
+              <span>11:30 AM - 01:00 PM Slot</span>
+              <span class="count" id="countSlot3">8/15 Available</span>
+            </div>
+            <div class="monitor-item">
+              <span>06:00 PM - 07:30 PM Slot</span>
+              <span class="count" id="countSlot4">2/15 Available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery -->
+  <section id="gallery">
+    <div class="section-header">
+      <h2>Ganeshotsav Gallery</h2>
+      <p>Moments of divine energy, devotion, and social services captured during the previous celebrations.</p>
+    </div>
+
+    <!-- Filter tags -->
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-filter="all">All Photos</button>
+      <button class="filter-btn" data-filter="procession">Aagman & Procession</button>
+      <button class="filter-btn" data-filter="darshan">Beautiful Darshan</button>
+      <button class="filter-btn" data-filter="social">Social Welfare</button>
+    </div>
+
+    <!-- Image Grid -->
+    <div class="gallery-grid">
+      <!-- Item 1 -->
+      <div class="gallery-item" data-category="darshan">
+        <img src="assets/gallery_darshan.png" alt="Gabheni Cha Sukhkarta Idol Close Up">
+        <div class="gallery-overlay">
+          <h4>Morning Maha Darshan</h4>
+          <p>The beautifully adorned clay murti of Gabheni Cha Sukhkarta.</p>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="gallery-item" data-category="procession">
+        <img src="assets/gallery_aagman.png" alt="Aagman Procession Devotees">
+        <div class="gallery-overlay">
+          <h4>Vibrant Aagman Sohala</h4>
+          <p>Devotees dancing with flags and colors in joy.</p>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="gallery-item" data-category="social">
+        <img src="assets/gallery_social.png" alt="Mandal Volunteers Distributing Books">
+        <div class="gallery-overlay">
+          <h4>Social Service Drive</h4>
+          <p>Volunteers distributing books to local primary schools.</p>
+        </div>
+      </div>
+
+      <!-- Item 4 (reused gallery asset with filters/styling to show variety) -->
+      <div class="gallery-item" data-category="darshan">
+        <img src="assets/hero_ganesha.png" alt="Gabheni Cha Sukhkarta Temple Set">
+        <div class="gallery-overlay">
+          <h4>Lord Ganesh on Golden Throne</h4>
+          <p>Main decoration theme showing grand royal look.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aagman Details Section -->
+  <section id="aagman-details">
+    <div class="section-header">
+      <h2>Aagman Procession (Grand Arrival)</h2>
+      <p>Join the welcoming procession of Gabheni Cha Sukhkarta. Let's welcome Bappa with joy and grand celebrations.</p>
+    </div>
+
+    <div class="aagman-layout glass-card">
+      <div class="aagman-text">
+        <h3>Procession Details & Highlights</h3>
+        <p style="color: var(--text-gray); margin-bottom: 1.5rem;">The arrival of Gabheni Cha Sukhkarta is celebrated with a massive public procession under traditional music, dhol-tasha beats, and saffron flags.</p>
+        
+        <table class="bank-info-table">
+          <tr>
+            <td>Arrival Date</td>
+            <td><strong style="color: var(--gold-light);">Monday, September 7, 2026</strong></td>
+          </tr>
+          <tr>
+            <td>Departure Time</td>
+            <td>08:30 AM (from Sculptor Workshop)</td>
+          </tr>
+          <tr>
+            <td>Expected Sthapana</td>
+            <td>11:00 AM (at Pandal)</td>
+          </tr>
+          <tr>
+            <td>Dhol Tasha Pathak</td>
+            <td>Morya Dhol-Tasha Pathak (150+ artists)</td>
+          </tr>
+          <tr>
+            <td>Procession Route</td>
+            <td>Sculptor Workshop (Surat) &rarr; Sachin Main Road &rarr; Sachin Cross Road &rarr; Gabheni Village Pandal</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- Procession Visual card -->
+      <div class="aagman-visual-card" style="border-radius: 15px; overflow: hidden; border: 1px solid var(--border-glass);">
+        <img src="assets/gallery_aagman.png" alt="Aagman Procession Celebration" style="width: 100%; height: 260px; object-fit: cover; display: block;">
+        <div style="padding: 1.5rem; background: rgba(0,0,0,0.5); text-align: center;">
+          <h4 style="color: var(--gold); margin-bottom: 0.5rem; font-family: 'Cinzel', serif;">Live Procession Route</h4>
+          <p style="color: var(--text-gray); font-size: 0.85rem; margin-bottom: 1.2rem;">Follow our social media channels for Bappa's real-time location updates during the Aagman day.</p>
+          <a href="#contact" class="btn btn-secondary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">View Pandal Address</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Location Section -->
+  <section id="contact">
+    <div class="section-header">
+      <h2>Reach Our Pandal</h2>
+      <p>Have inquiries regarding bookings, sponsorship, or volunteer registration? Connect with us.</p>
+    </div>
+
+    <div class="contact-layout">
+      <!-- Left side: Contact Card details -->
+      <div>
+        <div class="glass-card" style="padding: 2.5rem 2rem;">
+          <div class="contact-card-item">
+            <div class="contact-card-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+            <div class="contact-card-content">
+              <h4>Pandal Address</h4>
+              <p>Gabheni Cha Sukhkarta Pandal, Gabheni Village, Sachin, Surat, Gujarat - 394230</p>
+            </div>
+          </div>
+
+          <div class="contact-card-item">
+            <div class="contact-card-icon"><i class="fa-solid fa-phone-volume"></i></div>
+            <div class="contact-card-content">
+              <h4>Committee Helplines</h4>
+              <p><strong>President:</strong> +91 99301 22841 (Sanjay Patil)</p>
+              <p><strong>Secretary:</strong> +91 98205 91823 (Milind Sawant)</p>
+              <p><strong>General Info:</strong> 022-24718903</p>
+            </div>
+          </div>
+
+          <div class="contact-card-item">
+            <div class="contact-card-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-card-content">
+              <h4>Email Inquiries</h4>
+              <p>info@gabhenichasukharta.org</p>
+              <p>trust@gabhenichasukharta.org</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right side: Google Map iframe pointing to Lalbaug area -->
+      <div class="map-wrapper">
+        <!-- Structured map location centered in Gabheni, Surat, Gujarat -->
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14888.755490403167!2d72.8465646!3d21.1154579!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be04f469956d395%3A0x7d28766114b0362f!2sGabheni%2C%20Surat%2C%20Gujarat!5e0!3m2!1sen!2sin!4v1721896800000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-brand">
+        <h3>Gabheni Cha Sukhkarta</h3>
+        <p>Bringing communities together under the divine grace of Lord Ganesha since 2024. We strive to combine devotion with deep social and educational support.</p>
+        <div class="social-links">
+          <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#about">About Legacy</a></li>
+          <li><a href="#aarti-zone">Virtual Aarti</a></li>
+          <li><a href="#schedule">Daily Schedule</a></li>
+          <li><a href="#booking">Book Aarti</a></li>
+          <li><a href="#aagman-details">Aagman Details</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h4>Important Notice</h4>
+        <p><i class="fa-solid fa-triangle-exclamation" style="color: var(--primary-saffron);"></i> Live Darshan queues start at 04:00 AM daily.</p>
+        <p><i class="fa-solid fa-circle-info" style="color: var(--gold);"></i> Entry pass is 100% free; do not purchase from brokers.</p>
+        <p><i class="fa-solid fa-hand-holding-heart" style="color: var(--gold);"></i> Senior citizens and infants have special direct access.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Gabheni Cha Sukhkarta Trust. All Rights Reserved. Designed with devotion.</p>
+    </div>
+  </footer>
+
+  <!-- Aarti Booking Ticket Modal -->
+  <div class="modal-overlay" id="ticketModal">
+    <div class="ticket-card">
+      <div class="ticket-header">
+        <h3>Gabheni Cha Sukhkarta</h3>
+        <p>Utsav Puja Pass - Ganeshotsav 2026</p>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-info-grid">
+          <div class="ticket-field">
+            <label>Pass ID</label>
+            <span id="ticketId">SSG-2026-9021</span>
+          </div>
+          <div class="ticket-field">
+            <label>Date Booked</label>
+            <span id="ticketDate">Day 1 - Sept 14</span>
+          </div>
+          <div class="ticket-field full-width">
+            <label>Devotee Name</label>
+            <span id="ticketDevoteeName">Ramesh Kumar Sharma</span>
+          </div>
+          <div class="ticket-field">
+            <label>Puja Type</label>
+            <span id="ticketPujaType">Morning Abhishek</span>
+          </div>
+          <div class="ticket-field">
+            <label>Time Slot</label>
+            <span id="ticketTimeSlot">06:30 AM - 08:00 AM</span>
+          </div>
+        </div>
+
+        <div class="ticket-barcode">
+          <div class="barcode-visual"></div>
+          <span class="barcode-number" id="ticketBarcodeText">SSG81726354890</span>
+        </div>
+      </div>
+      <div class="ticket-footer">
+        <button class="btn btn-secondary" id="btnCloseModal" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;">Close</button>
+        <button class="btn btn-primary" id="btnPrintTicket" style="padding: 0.6rem 1.2rem; font-size: 0.85rem;"><i class="fa-solid fa-print" style="margin-right: 5px;"></i> Print Ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Controller -->
+  <script src="script.js"></script>
+</body>
+</html>
