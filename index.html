@@ -402,50 +402,57 @@
       <p>Moments of divine energy, devotion, and social services captured during the previous celebrations.</p>
     </div>
 
-    <!-- Filter tags -->
-    <div class="gallery-filters">
-      <button class="filter-btn active" data-filter="all">All Photos</button>
-      <button class="filter-btn" data-filter="procession">Aagman & Procession</button>
-      <button class="filter-btn" data-filter="darshan">Beautiful Darshan</button>
-      <button class="filter-btn" data-filter="social">Social Welfare</button>
+    <!-- Year Albums Grid (Cards view) -->
+    <div class="gallery-year-cards-container" id="yearCardsContainer">
+      <!-- 2026 Card -->
+      <div class="year-card" data-year="2026">
+        <div class="year-card-bg" style="background-image: url('assets/images/gallery/2026/gallery_darshan.png');"></div>
+        <div class="year-card-content">
+          <h3>2026</h3>
+          <p>3rd Ganeshotsav Utsav</p>
+          <span class="btn-card-explore">Explore Album <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+      <!-- 2025 Card -->
+      <div class="year-card" data-year="2025">
+        <div class="year-card-bg" style="background-image: url('assets/images/gallery/2025/ganesha_2025_darshan.png');"></div>
+        <div class="year-card-content">
+          <h3>2025</h3>
+          <p>2nd Ganeshotsav Utsav</p>
+          <span class="btn-card-explore">Explore Album <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
+      <!-- 2024 Card -->
+      <div class="year-card" data-year="2024">
+        <div class="year-card-bg" style="background-image: url('assets/images/gallery/2024/ganesha_2024_darshan.png');"></div>
+        <div class="year-card-content">
+          <h3>2024</h3>
+          <p>Inaugural Celebration</p>
+          <span class="btn-card-explore">Explore Album <i class="fa-solid fa-arrow-right"></i></span>
+        </div>
+      </div>
     </div>
 
-    <!-- Image Grid -->
-    <div class="gallery-grid">
-      <!-- Item 1 -->
-      <div class="gallery-item" data-category="darshan">
-        <img src="assets/gallery_darshan.png" alt="Gabheni Cha Sukhkarta Idol Close Up">
-        <div class="gallery-overlay">
-          <h4>Morning Maha Darshan</h4>
-          <p>The beautifully adorned clay murti of Gabheni Cha Sukhkarta.</p>
-        </div>
+    <!-- Active Year Gallery View (Hidden by default, shown on Year Card click) -->
+    <div class="active-gallery-container hidden" id="activeGalleryContainer">
+      <div class="active-gallery-header">
+        <button class="back-to-years-btn" id="btnBackToYears">
+          <i class="fa-solid fa-arrow-left"></i> Back to Albums
+        </button>
+        <h3 class="active-year-title" id="activeYearTitle">2026 Utsav Album</h3>
       </div>
 
-      <!-- Item 2 -->
-      <div class="gallery-item" data-category="procession">
-        <img src="assets/gallery_aagman.png" alt="Aagman Procession Devotees">
-        <div class="gallery-overlay">
-          <h4>Vibrant Aagman Sohala</h4>
-          <p>Devotees dancing with flags and colors in joy.</p>
-        </div>
+      <!-- Filter tags -->
+      <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="all">All Photos</button>
+        <button class="filter-btn" data-filter="procession">Aagman & Procession</button>
+        <button class="filter-btn" data-filter="darshan">Beautiful Darshan</button>
+        <button class="filter-btn" data-filter="social">Social Welfare</button>
       </div>
 
-      <!-- Item 3 -->
-      <div class="gallery-item" data-category="social">
-        <img src="assets/gallery_social.png" alt="Mandal Volunteers Distributing Books">
-        <div class="gallery-overlay">
-          <h4>Social Service Drive</h4>
-          <p>Volunteers distributing books to local primary schools.</p>
-        </div>
-      </div>
-
-      <!-- Item 4 (reused gallery asset with filters/styling to show variety) -->
-      <div class="gallery-item" data-category="darshan">
-        <img src="assets/hero_ganesha.png" alt="Gabheni Cha Sukhkarta Temple Set">
-        <div class="gallery-overlay">
-          <h4>Lord Ganesh on Golden Throne</h4>
-          <p>Main decoration theme showing grand royal look.</p>
-        </div>
+      <!-- Image Grid (dynamically loaded from manifest.json / gallery-data.js) -->
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- Will be populated dynamically by JavaScript -->
       </div>
     </div>
   </section>
@@ -629,6 +636,7 @@
   </div>
 
   <!-- JavaScript Controller -->
+  <script src="gallery-data.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

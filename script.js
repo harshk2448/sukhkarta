@@ -476,36 +476,138 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ==========================================
-  // 6. Media Gallery Filtering
+  // 6. Media Gallery Dynamic Rendering & Filtering
   // ==========================================
+  const galleryGrid = document.getElementById('galleryGrid');
+  const yearCardsContainer = document.getElementById('yearCardsContainer');
+  const activeGalleryContainer = document.getElementById('activeGalleryContainer');
+  const activeYearTitle = document.getElementById('activeYearTitle');
+  const btnBackToYears = document.getElementById('btnBackToYears');
+  const yearCards = document.querySelectorAll('.year-card');
   const filterButtons = document.querySelectorAll('.filter-btn');
-  const galleryItems = document.querySelectorAll('.gallery-item');
 
-  filterButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      // Toggle active states on filter buttons
-      filterButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+  let currentYear = '2026';
+  let currentCategory = 'all';
+  let galleryPhotos = [];
 
-      const filterValue = btn.getAttribute('data-filter');
+  // Function to load gallery data from manifest.json or fallback to gallery-data.js
+  async function loadGalleryData() {
+    try {
+      const response = await fetch('assets/images/gallery/manifest.json');
+      if (!response.ok) {
+        throw new Error('Manifest could not be fetched');
+      }
+      galleryPhotos = await response.json();
+      console.log('Successfully loaded gallery data from manifest.json');
+    } catch (error) {
+      console.warn('Falling back to static GALLERY_PHOTOS due to:', error.message);
+      // Fallback to the global array defined in gallery-data.js
+      if (typeof GALLERY_PHOTOS !== 'undefined') {
+        galleryPhotos = GALLERY_PHOTOS;
+      } else {
+        galleryPhotos = [];
+      }
+    }
+  }
 
-      galleryItems.forEach(item => {
-        const itemCategory = item.getAttribute('data-category');
-        
-        if (filterValue === 'all' || itemCategory === filterValue) {
-          // Show item
-          item.style.display = 'block';
-          // Little animation trigger
-          item.style.opacity = '0';
-          setTimeout(() => {
-            item.style.opacity = '1';
-            item.style.transform = 'scale(1)';
-          }, 50);
+  function renderGallery() {
+    if (!galleryGrid) return;
+
+    galleryGrid.innerHTML = '';
+
+    const filteredPhotos = galleryPhotos.filter(photo => {
+      const yearMatch = photo.year === currentYear;
+      const categoryMatch = currentCategory === 'all' || photo.category === currentCategory;
+      return yearMatch && categoryMatch;
+    });
+
+    if (filteredPhotos.length === 0) {
+      galleryGrid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 0; color: var(--text-gray); width: 100%;">
+          <i class="fa-solid fa-image-slash" style="font-size: 3rem; margin-bottom: 1rem; color: var(--primary-saffron);"></i>
+          <p>No photos available for this category in ${currentYear}.</p>
+        </div>
+      `;
+      return;
+    }
+
+    filteredPhotos.forEach((photo, idx) => {
+      const item = document.createElement('div');
+      item.className = 'gallery-item';
+      item.setAttribute('data-category', photo.category);
+      item.style.opacity = '0';
+      item.style.transform = 'scale(0.95)';
+      item.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+
+      item.innerHTML = `
+        <img src="${photo.src}" alt="${photo.title}">
+        <div class="gallery-overlay">
+          <h4>${photo.title}</h4>
+          <p>${photo.desc}</p>
+        </div>
+      `;
+
+      galleryGrid.appendChild(item);
+
+      // Micro-animation cascade delay
+      setTimeout(() => {
+        item.style.opacity = '1';
+        item.style.transform = 'scale(1)';
+      }, idx * 60);
+    });
+  }
+
+  // Handle Year Card selection
+  yearCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const selectedYear = card.getAttribute('data-year');
+      currentYear = selectedYear;
+      currentCategory = 'all';
+
+      // Reset category filter buttons class states
+      filterButtons.forEach(btn => {
+        if (btn.getAttribute('data-filter') === 'all') {
+          btn.classList.add('active');
         } else {
-          // Hide item
-          item.style.display = 'none';
+          btn.classList.remove('active');
         }
       });
+
+      // Update Sub-Gallery Title
+      if (activeYearTitle) {
+        activeYearTitle.textContent = `${currentYear} Utsav Album`;
+      }
+
+      // Hide Cards container, show active gallery grid
+      if (yearCardsContainer) yearCardsContainer.classList.add('hidden');
+      if (activeGalleryContainer) activeGalleryContainer.classList.remove('hidden');
+
+      renderGallery();
     });
+  });
+
+  // Handle Back to Year Albums click
+  if (btnBackToYears) {
+    btnBackToYears.addEventListener('click', () => {
+      if (activeGalleryContainer) activeGalleryContainer.classList.add('hidden');
+      if (yearCardsContainer) yearCardsContainer.classList.remove('hidden');
+    });
+  }
+
+  // Handle Category filtering selection
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCategory = btn.getAttribute('data-filter');
+      renderGallery();
+    });
+  });
+
+  // Load the data, then prepare components
+  loadGalleryData().then(() => {
+    // Gallery is rendered when clicking a card. Ensure containers are clean on initialization.
+    if (yearCardsContainer) yearCardsContainer.classList.remove('hidden');
+    if (activeGalleryContainer) activeGalleryContainer.classList.add('hidden');
   });
 });

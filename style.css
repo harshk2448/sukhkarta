@@ -815,6 +815,184 @@ section {
 }
 
 /* Gallery Section */
+/* Year Cards & Album Explorer Styling */
+.gallery-year-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.year-card {
+  position: relative;
+  height: 380px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border-glass);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.year-card-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.year-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(14, 2, 3, 0.95) 0%, rgba(14, 2, 3, 0.4) 60%, rgba(14, 2, 3, 0.1) 100%);
+  transition: var(--transition);
+  z-index: 1;
+}
+
+/* Year Card Hover Behaviours */
+.year-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: var(--gold-glow), 0 15px 35px rgba(255, 90, 9, 0.15);
+}
+
+.year-card:hover .year-card-bg {
+  transform: scale(1.1);
+}
+
+.year-card:hover::after {
+  background: linear-gradient(to top, rgba(44, 5, 9, 0.95) 0%, rgba(14, 2, 3, 0.5) 60%, rgba(14, 2, 3, 0.2) 100%);
+}
+
+.year-card-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 2.2rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.year-card-content h3 {
+  font-size: 2.6rem;
+  color: var(--gold);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  margin: 0;
+  font-family: 'Cinzel', serif;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.year-card-content p {
+  color: var(--warm-cream);
+  font-size: 1.05rem;
+  opacity: 0.9;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
+  margin: 0 0 0.5rem 0;
+}
+
+.btn-card-explore {
+  color: var(--gold-light);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: var(--transition);
+}
+
+.year-card:hover .btn-card-explore {
+  color: var(--primary-saffron);
+  transform: translateX(5px);
+  text-shadow: 0 0 8px rgba(255, 90, 9, 0.5);
+}
+
+/* Active Year Sub-Gallery View */
+.active-gallery-container {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.active-gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-glass);
+  padding-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.active-year-title {
+  font-size: 1.8rem;
+  color: var(--gold);
+  text-shadow: var(--gold-glow);
+  margin: 0;
+}
+
+.back-to-years-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  color: var(--text-gray);
+  padding: 0.6rem 1.4rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+}
+
+.back-to-years-btn:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(255, 215, 0, 0.08);
+  transform: translateX(-3px);
+  box-shadow: var(--gold-glow);
+}
+
+.back-to-years-btn i {
+  transition: var(--transition);
+}
+
+.back-to-years-btn:hover i {
+  transform: translateX(-3px);
+}
+
+/* General Transition & Hidden Utilities */
+.hidden {
+  display: none !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .gallery-filters {
   display: flex;
   justify-content: center;
